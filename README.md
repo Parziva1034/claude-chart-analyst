@@ -18,8 +18,8 @@ Paste this into Claude Code:
 Set up Claude Chart Analyst for me.
 1. Clone https://github.com/jackson-video-resources/claude-chart-analyst to ~/claude-chart-analyst.
 2. Copy every folder inside ~/claude-chart-analyst/skills into ~/.claude/skills/ (make the folder if it's missing).
-3. Run: claude mcp add --transport http mcp-tradingview https://mcp.tradingview.com/mcp
-4. Tell me to run /mcp, choose the server and sign in with my TradingView account in the browser. Wait until I say I'm signed in.
+3. Run: claude mcp add --scope user --transport http mcp-tradingview https://mcp.tradingview.com/mcp
+4. Tell me to restart Claude Code, then run /mcp, choose the server and sign in with my TradingView account in the browser. Wait until I say I'm signed in.
 5. Then run the watchlist-scan skill on my first watchlist so I can see it working.
 ```
 
