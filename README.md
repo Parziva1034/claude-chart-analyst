@@ -12,18 +12,39 @@ Claude Code skills for reading your charts, scanning a watchlist, building indic
 
 ## Set it up
 
-Paste this into Claude Code:
+Everything runs from one folder. The skills and the TradingView connection load only when you start Claude Code inside it, and the folder's settings stop Claude reading or changing anything outside it.
+
+You need Claude Code v2.1.314 or later for the folder lock. Run `claude update` first.
+
+Run these yourself in a terminal:
 
 ```
-Set up Claude Chart Analyst for me.
-1. Clone https://github.com/Parziva1034/claude-chart-analyst to ~/claude-chart-analyst.
-2. Copy every folder inside ~/claude-chart-analyst/skills into ~/.claude/skills/ (make the folder if it's missing).
-3. Run: claude mcp add --scope user --transport http mcp-tradingview https://mcp.tradingview.com/mcp
-4. Tell me to restart Claude Code, then run /mcp, choose the server and sign in with my TradingView account in the browser. Wait until I say I'm signed in.
-5. Then run the watchlist-scan skill on my first watchlist so I can see it working.
+git clone https://github.com/Parziva1034/claude-chart-analyst ~/claude-chart-analyst
+cd ~/claude-chart-analyst
+claude mcp add --transport http mcp-tradingview https://mcp.tradingview.com/mcp
+claude
 ```
+
+The `claude mcp add` line uses local scope, so the server is tied to this folder only.
+
+When Claude Code starts:
+
+1. Accept the trust prompt. It lists the folder's settings so you can check them.
+2. Run `/mcp`, choose `mcp-tradingview` and sign in with your TradingView account in the browser.
+3. While you're in `/mcp`, turn off any other servers listed there for this folder.
+4. Ask "scan my watchlist" to see it working.
 
 If your AI client has a setting that keeps your chats out of model training, turn it on. TradingView's MCP terms ask for that while the server is connected.
+
+## What the folder lock does
+
+`.claude/settings.json` in this repo:
+
+- Blocks Claude's file tools from reading or writing anything outside this folder.
+- Removes the shell, file editing and web tools entirely. The skills only need the TradingView server and the chat.
+- Leaves TradingView tool calls to ask you each time, unless you approve one with "don't ask again".
+
+To loosen any of this, edit that file. Personal skills in `~/.claude/skills/` and servers you added at user scope still load in every folder, so keep those empty or check `/mcp`.
 
 ## The skills
 
@@ -35,7 +56,7 @@ If your AI client has a setting that keeps your chats out of model training, tur
 | `pine-develop` | Writes an indicator or strategy with you, checks it compiles, and saves it to your account when you say so | 1 per check |
 | `strategy-backtest` | Backtests a saved strategy on a symbol and timeframe and explains the report in plain words | 1 per run |
 
-Every skill gives you readings to look at. None of them tells you to buy or sell, and none of them trades. That keeps them inside the official server's rule that its data is for viewing, not for machines to act on.
+The skills live in `.claude/skills/`. Every skill gives you readings to look at. None of them tells you to buy or sell, and none of them trades. That keeps them inside the official server's rule that its data is for viewing, not for machines to act on.
 
 ## Rules these skills follow
 
