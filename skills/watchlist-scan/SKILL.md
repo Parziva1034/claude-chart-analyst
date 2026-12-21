@@ -11,7 +11,7 @@ description: Scan one of the user's watchlists through the official charting MCP
 2. `get_watchlist` with its id to get the symbols.
 3. `get_symbol_data_batch` for up to 50 of those symbols in one call. Ask for these columns: last price, daily change %, volume, relative volume, RSI, and the 50 and 200 day moving averages.
 
-If a column name is rejected, call `get_screener_columns` once to find the right names, then write them into the "Column names that work" section below so later scans skip that call. Column names are settings, not market data, so saving them is fine.
+If a column name is rejected, call `get_screener_columns` once to find the right names and use them for this scan. Don't edit this file.
 
 ## What to write back
 
@@ -25,7 +25,3 @@ Under it, at most three lines naming anything unusual: very high relative volume
 
 - Readings only. No buy or sell calls.
 - Don't save the table or the prices to files.
-
-## Column names that work
-
-(Filled in after the first successful scan.)
